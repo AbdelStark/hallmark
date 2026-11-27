@@ -192,7 +192,7 @@ Also at this revision, on the same Linux host
   `serving_cp_prove`, `cp_commit` and `cp_prove`, built both production programs and both test
   builds from the patched source (exit 0; 24, 67, 21 and 51 minutes). Every compiler warning is in a
   file that no patch changes. No program ran then (the production programs, built again, ran on
-  2026-11-25: "The first dense proof"). Without a GPU, `build.sh` built its compiler
+  2026-11-24 and 25: "The first dense proof"). Without a GPU, `build.sh` built its compiler
   sample but could not run it (status 77), so it checked the compiler by its version only. The build
   records name the sources' digest `7f304c42…`, which upstream's `build.sh` computes from the
   sources and anyone can recompute from the pinned archive with the three patches applied, and as
@@ -304,20 +304,25 @@ change):
 | mutation controls | the same check on two one-bit changes of the kit must fail at least one condition: `MF` + 1 in `policy.txt`, and layer 10's `kv` + 1 in `KL.bin` (not the line `s`: the forward pass reads it only to add seeded noise, and this check gives no seed, so changing it would test only this target's divisor); each control's slopes and least correlation are recorded |
 | `cp_commit`'s worst-case check, on a CPU | `worst_case_cpu.py` and `gate_float_bound.py` (next section) on the kit: every site must fit (`kit.json`'s `worst_case.short` is empty), and the two must agree on the gate: the same layers over the limit (none), and in each layer the integer key bound must be the float one times the norm's ball radius over 2,048, within 0.1 % |
 
+**The target as it now stands** (the planning row's set-up check was extended after the reviews of
+2026-11-25: the scale words' ranges, the column rule and the changed kits): **passed on Linux and
+on macOS** on 2026-11-25 at `8eae8f9`, 1,953 s and 356 s
+([follow-up evidence](../../../evidence/flashprove-tinyllama-followup-2026-11-25.json)). The two passes below are of the rows as they then were.
+
 **The sized kit** (`kit/policy.txt` with the line `table 11 24 1376256 65535 0 18`; `KL.bin`,
 `layout.txt` and every other kit file unchanged): **passed on Linux** on 2026-11-25 at `40186c6`,
-every row as required, on a clean clone with every input downloaded, 1,959 s
+every row as then required, on a clean clone with every input downloaded, 1,959 s
 ([evidence](../../../evidence/flashprove-tinyllama-gpu-2026-11-25.json)). The kit rebuilt byte for
 byte; the integer model's figures are those below (SASH's eight tokens, the gate's key at most
 3,970, correlations of at least 0.99908, both controls failing as before); upstream's `layoutW()`
 counts 10,240 rows and `HfParams::from_policy()` admits the line; the planner's bounds are a proof
-of at most 13,685,772 bytes and 126.21 bits (its own accounting, not a security level), with 58
-columns a batch. On macOS arm64 it passed at the same commit (234 s, model files from a checked
+of at most 13,685,772 bytes and 126.21 bits (its own accounting, not a security level); `cp_commit`'s
+log of the GPU run names 58 columns a batch. On macOS arm64 it passed at the same commit (234 s, model files from a checked
 local folder; the kit rebuilt, SASH's eight tokens, no site short), run by an AI-assisted review session on the contributor's laptop (not an independent human reviewer).
 
 **The kit before the table was sized** (`scales.patch`, the lock files and `kit/` as then pinned in
 `kit.json`, at `eg 7`):
-**passed on Linux and on macOS** on 2026-11-24 at `bf3add1`, every row as required
+**passed on Linux and on macOS** on 2026-11-24 at `bf3add1`, every row as then required
 ([evidence](../../../evidence/flashprove-tinyllama-answer-2026-11-24.json), with both runs'
 `result.json`): Ubuntu 24.04 x86_64 (a clone, every input downloaded, 1,870 s) and macOS arm64
 (inputs from a checked local folder, 377 s).
@@ -518,7 +523,7 @@ evidence for the proposal, not an approved Hallmark run.
 What a pass shows is in decision 0094, "What a patched `YES` means". These times are those of two pods of one type,
 on lines of which only `table` is sized for this model: not a benchmark.
 
-**Retained failures of the run** (none after a proof existed): the target's verifier build
+**Retained failures of the run** (the last of them after the first proof existed): the target's verifier build
 refused a clone below a group-writable directory twice (upstream's `verifier/build.sh` asks for
 directories that only the caller can change; `chmod go-w`); the first pod's first bootstrap
 stopped silently at the package step and passed when run again (cause not established); a command
@@ -697,8 +702,9 @@ files of one dense proof. The controller then:
   proofs made for one LLM proof system do not join the other's proof;
 - runs the same host join and the same 16 changed bindings as with SASH.
 
-SASH stays the default and its path is unchanged; `composed_input.py`'s functions take the
-backend as an argument that defaults to SASH.
+SASH stays the default: its composed run's `protocol.json` now also names the backend
+(`llm_backend`), and `composed_input.py`'s functions take the backend as an argument that
+defaults to SASH.
 
 **What ran, and what did not.** On Linux x86-64 the FlashProve side ran for real on the second
 capped run's files (741 s by its own clock, beside another job on that host: text, patched `YES`, unpatched `NO: policy-tables`, eight refusals). The join itself is tested with real bindings and stand-in proof
@@ -787,7 +793,7 @@ and on this branch alike, with equal identities on both (same record).
   Linux, from PyTorch's CPU index.
 - **The dense proofs' checks are few.** The 108 equal calls of `make verify-flashprove-tinyllama`
   are all on upstream's MoE proofs. The verifier's NE 0 branches have checked ten proofs of one
-  request and refused eight altered copies of one of them (above). That is far from upstream's 99
+  request and refused the eight altered copies of six of them (above). That is far from upstream's 99
   altered sets, and no table of altered items has been made for a dense proof.
 - **Only the patched verifier answers `YES`.** Upstream's `cp_verify` refuses the same files
   (`NO: policy-tables`), and Lean covers neither form. Whoever relies on a dense `YES` relies on

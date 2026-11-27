@@ -10,10 +10,11 @@ pinned patches on FlashProve `9e2bdd8` and a TinyLlama-1.1B kit fitted by upstre
 targets pass on Linux and macOS: the patched verifier gives the unpatched one's results on
 upstream's stored cases, the kit rebuilds byte for byte, and upstream's integer model gives SASH's
 eight answer tokens ([evidence](evidence/flashprove-tinyllama-followup-2026-11-25.json)). On a
-rented H100 `cp_commit` commits in about 40 s and `cp_prove` proves SASH's request in about 10 s;
+rented H100 `cp_commit` commits in 35 to 44 s and `cp_prove` proves SASH's request in about 10 s;
 on the caller's CPU the patched `cp_verify` accepts, upstream's refuses, and eight altered copies
-are refused ([first run](evidence/flashprove-tinyllama-gpu-2026-11-25.json)). `make
-e2e-flashprove-tinyllama` passed four times under a cap of USD 3.00 that the contributor set
+are refused ([first run](evidence/flashprove-tinyllama-gpu-2026-11-25.json)). The controller of
+`make e2e-flashprove-tinyllama` passed four times, the last through the target as committed, under
+a cap of USD 3.00 that the contributor set
 ([record](evidence/flashprove-tinyllama-capped-runs-2026-11-27.json)). Every GPU run was on the
 contributor's own RunPod account, about USD 3.80 in all, with no owner-approved budget or provider.
 `make e2e-composed` accepted one such proof with three classifier proofs once on the contributor's

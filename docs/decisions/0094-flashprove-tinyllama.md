@@ -137,7 +137,8 @@ integer model's results identical on the two
 ([evidence](../../research/evidence/flashprove-tinyllama-answer-2026-11-24.json)), and again on
 Linux on 2026-11-25 with the sized table
 ([evidence](../../research/evidence/flashprove-tinyllama-gpu-2026-11-25.json)); with that table it also
-passed on macOS, run by an AI-assisted review session on the contributor's laptop (not an independent human reviewer).
+passed on macOS, run by an AI-assisted review session on the contributor's laptop (not an independent human reviewer). The set-up rules added after the reviews of 2026-11-25 passed on both hosts in the reruns
+([follow-up evidence](../../research/evidence/flashprove-tinyllama-followup-2026-11-25.json)).
 
 The current revision of the patches passed `make verify-flashprove-tinyllama` on 2026-11-24 on
 Linux (upstream `verifier/build.sh`, g++ 13.3) and on macOS (Apple clang 17, built as
@@ -205,7 +206,7 @@ asks for now exist as code, and each stops short of the issue's box:
 - *A target that proves and verifies.* `make e2e-flashprove-tinyllama` rents one sm_90 host,
   runs `gpu_job.sh` there under time limits, deletes the host and runs the caller's check here.
   The planned worst case of the charge must fit a cap before a host is asked for. Its controller
-  ran four times, each on its one attempt, for USD 0.36, 0.43, 0.42 and 0.39 against a cap of
+  made four paid runs, each passed on its one attempt, for USD 0.36, 0.43, 0.42 and 0.39 against a cap of
   USD 3.00; the first three were calls of the script as it then stood, the fourth the target as
   committed. Each printed the enrolled commitment ID, and each first proof passed the caller's
   check with its eight altered copies. `make verify-flashprove-tinyllama-proof` is the free local check. Short of the box: the
@@ -256,12 +257,13 @@ controller answers them. Figures, the drills, the review and what was not run:
    controlling host, set to terminate the pods after 2,700 s and 3,600 s. A controller with a cap
    in code now exists (above); what it lacks for #187 is an owner's cap, an authorised provider
    and a build step, and it has made at most two proofs on a host.
-3. **More altered copies.** Eight altered copies of one dense proof are refused, seven of them by
+3. **More altered copies.** The same eight altered copies are refused for six dense proofs of one
+   request, seven of them by
    checks that read the proof, the key or the ID; upstream's tables
    have 99 altered sets for its MoE proofs, and no table of altered items exists for a dense one.
 4. **#187's proof-system lines.** Only `table` is sized for this model. The other lines are the
    full kit's, or set from the verifier's rules (`kFM` and `kFD` by `cp_prove`'s plan of
-   attention): admitted by every consumer and proved with once, not sized for speed; and #187's
+   attention): admitted by every consumer and proved with on one request, not sized for speed; and #187's
    sweep needs a kit for each number of checked tokens.
 5. **Who answers `YES`.** Only Hallmark's patched verifier does: upstream's refuses the same files
    (`NO: policy-tables`), and Lean covers neither the dense form nor a padded one. Whether Hallmark
@@ -278,7 +280,7 @@ controller answers them. Figures, the drills, the review and what was not run:
    either, so no run with fresh training exists; nor one on another host or by the owner.
 8. **A build step for the provers.** The capped target takes built programs. Decision 0093's
    worker builds upstream's provers on a rented CPU host in a pinned image; the same step with
-   the four patches applied is not written.
+   the three program patches applied is not written.
 
 **Not claimed.** One request's proofs exist, made with no owner-approved budget and under no
 owner's cap. There is no claim of
