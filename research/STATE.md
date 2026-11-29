@@ -1,6 +1,31 @@
 # Research state
 
-Updated: 2026-11-04. Phase: MIT-licensed research software in a public repository, with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
+Updated: 2026-11-27. Phase: MIT-licensed research software in a public repository, with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
+
+## TinyLlama on FlashProve (dense-model patches) — proposed, at the contributor's cost and under no owner's cap
+
+2026-11-27. Decision [0094](../docs/decisions/0094-flashprove-tinyllama.md) (proposed) adds four
+pinned patches on FlashProve `9e2bdd8` and a TinyLlama-1.1B kit fitted by upstream's route
+([`research/probes/flashprove/tinyllama/`](probes/flashprove/tinyllama/README.md)). The free CPU
+targets pass on Linux and macOS: the patched verifier gives the unpatched one's results on
+upstream's stored cases, the kit rebuilds byte for byte, and upstream's integer model gives SASH's
+eight answer tokens ([evidence](evidence/flashprove-tinyllama-followup-2026-11-25.json)). On a
+rented H100 `cp_commit` commits in 35 to 44 s and `cp_prove` proves SASH's request in about 10 s;
+on the caller's CPU the patched `cp_verify` accepts, upstream's refuses, and eight altered copies
+are refused ([first run](evidence/flashprove-tinyllama-gpu-2026-11-25.json)). The controller of
+`make e2e-flashprove-tinyllama` passed four times, the last through the target as committed, under
+a cap of USD 3.00 that the contributor set
+([record](evidence/flashprove-tinyllama-capped-runs-2026-11-27.json)). Every GPU run was on the
+contributor's own RunPod account, about USD 3.80 in all, with no owner-approved budget or provider.
+`make e2e-composed` accepted one such proof with three classifier proofs once on the contributor's
+Mac, with the reference records' frozen classifier quantizations and after two failed attempts; the
+SASH composed path also passed on this branch
+([record](evidence/flashprove-tinyllama-composed-run-2026-11-27.json)). One request, public seed:
+no benchmark, no hiding; the README lists
+[what is not checked](probes/flashprove/tinyllama/README.md#not-checked). Next, for the owner:
+decision 0094, the calibration text's licence, the record of the unbudgeted runs, a cap and a
+provider for any repeat, the dependency review, where the proof's files are kept, and how a
+verifier gets the commitment ID.
 
 ## SASH and FlashProve comparison — recorded
 
