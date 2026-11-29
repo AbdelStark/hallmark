@@ -721,10 +721,15 @@ failed first, and both are in that record:
    Not from this branch: `make e2e` on `main` fails in the same way on that Mac, with the same
    file hash. The file differs from the reference's in one field, the float checkpoint's hash;
    every integer weight, the printed losses and the program digests are equal, and the CNN's file
-   equals its pin. The reference host ran macOS 26.6.2 and this one runs 15.7.1, and numpy uses the
-   system's Accelerate there, so the system version is the likelier cause; no second host was
-   tried. The passing run therefore took the two frozen quantizations from the owner's reference
-   records (`CLASSIFIER_RUN`, the documented reuse); its three classifier proofs are fresh.
+   equals its pin. The cause, found on 2026-11-29: the checkpoint's hash covers a record of the
+   host (`runtime_record()` in `src/hallmark/mlp_training.py`) with two strings that differ
+   between the hosts and change no number, `platform.platform()` (macOS 15.7.1 here, 26.6.2 on
+   the reference host) and `sys.version` (the build date of uv's Python 3.12.12). With the
+   reference's two strings put in their place, training on this Mac gives the reference's
+   checkpoint hash and the pinned file. An earlier reading here, that Accelerate under another
+   system version changed the floats, was a guess and is withdrawn. The passing run took the two
+   frozen quantizations from the owner's reference records (`CLASSIFIER_RUN`, the documented
+   reuse); its three classifier proofs are fresh.
 2. `MemoryError: qualification storage budget`, a fault of this branch: the FlashProve check wrote
    its builds below the composed evidence folder, whose size the join limits. The tests' stand-in
    checks had hidden it. The check now has its own run folder.
@@ -735,7 +740,9 @@ This is one run on one host with retained quantizations, and the owner has not a
 run's code; only documents and records differ), in 430 s, with the owner's published proofs: `INTEGRITY PASS: 23 SASH + 3 Circle classifier proofs`, and the
 result's model identity equals the reference composition's. `scripts/verify_reference.py` could
 not serve as that check: it stops with `reference verifier source identity mismatch` on `main`
-and on this branch alike, with equal identities on both (same record).
+and on this branch alike, with equal identities on both (same record). That is as documented:
+`docs/REFERENCE-RUN.md` says to run it at its publication commit, since later commits change the
+verifier's identity.
 
 ## Not checked
 

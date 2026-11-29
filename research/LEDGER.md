@@ -3587,3 +3587,22 @@ passed (2,420 passed, 115 skipped). GitHub's CI has not run on this branch.
 
 Not shown: fresh classifier training on this host; a second run, host or request; anything about
 the commitment ID, still an enrolled value; acceptance by the owner; an independent rerun.
+
+Correction of 2026-11-29 to the entry above (attempt 1 and the README's reading of it). The pin
+mismatch of fresh MLP training is not a difference in floats. The checkpoint's hash covers a
+record of the host (`runtime_record()` in `src/hallmark/mlp_training.py`) with
+`platform.platform()` and `sys.version`: the macOS version (15.7.1 here, 26.6.2 on the reference
+host) and the build date of uv's Python 3.12.12. `scripts/check_mlp_training.py` of `main`, run
+on this Mac with the reference's two strings in their place, gives the reference's checkpoint
+hash `060b55ad…` and the pinned `quantization.json` (`f8090161…`); with this host's strings it
+gives `a867779e…` and `1f5295e4…`, as recorded; with the platform string alone, a third hash. The
+guess about Accelerate is withdrawn
+([evidence](evidence/flashprove-tinyllama-composed-run-2026-11-27.json), `cause_found_2026_11_29`).
+Not done: a run on a host with the reference's system and Python build. `scripts/verify_reference.py`'s
+stop on `main` is documented in `docs/REFERENCE-RUN.md` (run it at its publication commit), so it
+is no finding. The two Linux test failures named above were run again on a fresh clone of `main`
+at `e2cc6d6` (Linux 6.8, ext4, Python 3.12.12): in 40 runs `test_file_changed_during_read[abd]`
+failed 28 times and `test_stream_copy_retains_rejected_output[modified]` 27 times, each with
+`DID NOT RAISE`. On that host 1,411 of 2,000 rewrites of a file with other bytes of the same size
+left its size, `st_mtime_ns` and `st_ctime_ns` equal (the timestamps step by 1 ms); on the Mac,
+none of 2,000.
